@@ -3,6 +3,8 @@
 Canonical agent instructions; `CLAUDE.md` is a symlink to this file.
 All rules below are MANDATORY unless marked SHOULD.
 
+**Reference lookup:** Use `gg-library` (the `gg-library` skill or `research library`) for stored drone and swarm papers and FAA references, and `research` for new online research; cite the exact source and disclose gaps. Archived regulatory copies are not proof of current rules.
+
 ---
 
 ## Project state
@@ -30,13 +32,17 @@ starts.
 
 ---
 
+## Capstone-era rules
+
+The sections below contain the capstone-era workflow rules described above.
+
 ## Shell / Environment
 
-- **Shell is PowerShell on Windows.** Use Unix shell syntax in Bash tool calls (forward slashes, `/dev/null`), but observe the PowerShell rules below for any commands the user runs locally.
+- Use Unix shell syntax in Bash tool calls (forward slashes, `/dev/null`). On Windows hosts, observe the PowerShell rules below for commands run in PowerShell.
 - No `&&` chaining in PowerShell — use `;` or separate tool calls.
 - No `head` in PowerShell — use `Select-Object -First N`.
-- No `rg` as a shell command — use the Grep tool.
-- `gcloud storage rsync` corrupts paths on Windows — use `gcloud storage cp`.
+- On Windows PowerShell, use the Grep tool instead of `rg` as a shell command.
+- On Windows, `gcloud storage rsync` corrupts paths — use `gcloud storage cp`.
 - Escape `$` as `\$` in `gcloud compute ssh --command="..."`, or wrap in single quotes.
 
 ---
@@ -93,7 +99,7 @@ starts.
 ## Training Commands
 
 ```text
-# Train (local)
+# Train (Windows host; on Linux use the local Isaac Lab venv python)
 env_isaaclab/Scripts/python.exe scripts/skrl/train.py --headless \
   --task ggswarm-v0 --num_envs 512 --max_iterations 500 --log_subdir p2a
 
@@ -118,7 +124,7 @@ tensorboard --logdir logs/skrl/ggswarm
 ## Video Recording (MANDATORY)
 
 - Always pass `--video_prefix <run_label>` when recording video.
-- The run label must match the label used in `docs/capstone/status/run_history.md` for traceability.
+- Record the run label in `docs/ggswarm_live/status/changelog.md` for traceability; the capstone archive is frozen.
 - Videos use NVENC H.264 hardware encoding via `ggswarm.viz.nvenc_recorder`.
 - Default resolution: 1920×1080 (set in `GgswarmEnvCfg.viewer`).
 
@@ -128,7 +134,7 @@ tensorboard --logdir logs/skrl/ggswarm
 
 - Every reward term must have a scale in `GgswarmEnvCfg` and (if applicable) a sigma/threshold parameter.
 - Planned-but-disabled reward terms must be `0.0` in cfg (not commented out).
-- Any reward change must be logged in `docs/capstone/status/changelog.md` (frozen) or `docs/ggswarm_live/status/changelog.md` (Live program) with rationale.
+- Log Live reward changes with rationale in `docs/ggswarm_live/status/changelog.md`; the capstone archive is frozen.
 - No magic numbers in env core — all tunable constants must be cfg parameters.
 
 ## Tensor Shape Contracts (MANDATORY)
@@ -169,15 +175,6 @@ tensorboard --logdir logs/skrl/ggswarm
 
 ---
 
-## Hard Deadline: Apr 24, 2026 (RETIRED — capstone shipped)
-
-The capstone shipped on schedule. ggSwarm Live runs on solo pace with no
-fixed deadlines. The "must not propose extending any deadline" rule no
-longer applies; scope and pacing decisions for Live are open.
-
-For historical reference: capstone proposal `docs/capstone/project/proposal.md` § 7;
-weekly updates `docs/capstone/status/weekly_updates.md`.
-
 ## Post-Training Review (MANDATORY)
 
 After every training run, before any reward change or relaunch:
@@ -189,6 +186,8 @@ After every training run, before any reward change or relaunch:
 ## Smoke Test Before GCE (MANDATORY)
 
 Run a short local test before any GCE launch:
+
+Windows host example; on Linux use the local Isaac Lab venv python.
 
 ```text
 env_isaaclab/Scripts/python.exe scripts/skrl/train.py --headless \
