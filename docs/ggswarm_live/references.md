@@ -10,14 +10,14 @@
 only if they become irrelevant or inaccurate.*
 
 This file is the project-wide citation and ecosystem index. For capstone
-thesis citations, see also [proposal.md § 13](proposal.md#13-references).
-For informal learning resources, see [concepts.md § 14](../concepts.md).
+thesis citations, see also [proposal.md § 13](../capstone/project/proposal.md#13-references).
+For informal learning resources, see [concepts.md § 14](../capstone/concepts.md).
 
 ---
 
 ## 1. Academic References
 
-Citation style matches [proposal.md § 13](proposal.md#13-references):
+Citation style matches [proposal.md § 13](../capstone/project/proposal.md#13-references):
 APA / Harvard author-year with DOI or arxiv URL on the following line.
 Inline citation tags like `[Shi 2022]` in other docs link to the
 anchors defined below.
@@ -38,7 +38,7 @@ using learned interactions. *IEEE Transactions on Robotics, 38*(2),
 <https://doi.org/10.1109/TRO.2021.3098436>
 
 See also the five swarm formation papers cited in
-[proposal.md § 13](proposal.md#13-references) (Bu 2024, Jiang 2022,
+[proposal.md § 13](../capstone/project/proposal.md#13-references) (Bu 2024, Jiang 2022,
 Ma 2024, Wang 2024, Xia 2024).
 
 ### 1.2 Graph neural networks

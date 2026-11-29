@@ -3,7 +3,7 @@
 Canonical agent instructions; `CLAUDE.md` is a symlink to this file.
 All rules below are MANDATORY unless marked SHOULD.
 
-**Reference lookup:** Use `gg-library` (the `gg-library` skill or `research library`) for stored drone and swarm papers and FAA references, and `research` for new online research; cite the exact source and disclose gaps. Archived regulatory copies are not proof of current rules.
+**Reference library:** Regulations, papers, standards and textbooks live in gg-library, not in this repo. Find them with the `gg-library` skill or `research library`, cite by `library_id` and exact source, and disclose gaps; use `research` for new online research. Keep no source files here, only annotations. Archived regulatory copies are not proof of current rules.
 
 ---
 
