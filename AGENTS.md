@@ -15,14 +15,14 @@ The repo hosts two programs:
   `docs/capstone/`. Snapshot tag `v1.0.0-capstone`, branch `capstone`.
   The "Capstone-era rules" section below applied during that program and
   is preserved as historical context.
-- **ggSwarm Live** — status and priorities: `~/ggSkyGrid/PLAN.md`.
+- **ggSwarm Live** — status and priorities: `~/sky-stack/ggSkyGrid/PLAN.md`.
   Its direction changed on 2026-09-23: a deterministic
-  plan-and-certify core (`~/ggChoreo`) comes first, then online
+  plan-and-certify core (`~/sky-stack/ggChoreo`) comes first, then online
   decentralized replanning behind a safety filter. The GATv2+PPO policy
   stays as a benchmarked challenger behind that filter. Hardware is
   Crazyflie indoors, then the ArduPilot show drone outdoors (not PX4).
   Docs at `docs/ggswarm_live/` predate the pivot. Cross-project priorities
-  live in `~/ggSkyGrid/PLAN.md`: link to it, don't copy from it.
+  live in `~/sky-stack/ggSkyGrid/PLAN.md`: link to it, don't copy from it.
 
 Rules in this file currently target the Capstone-era workflow and need to
 be re-evaluated as ggSwarm Live work begins. Until that re-evaluation,
