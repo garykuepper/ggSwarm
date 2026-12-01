@@ -1,6 +1,6 @@
 # ggSwarm Live
 
-Real-hardware research program. Takes the v1 GATv2/PPO formation-control
+Real-hardware research program. It takes the v1 GATv2/PPO formation-control
 policy out of an idealized, centralized simulation and makes it work
 decentralized, under real aerodynamics, and eventually on real drones.
 
@@ -8,24 +8,24 @@ The capstone (`v1.0.0-capstone`, frozen at [`../capstone/`](../capstone/))
 proved the policy in sim with perfect state and central coordination.
 ggSwarm Live removes those simplifications.
 
-**Program shape:** two phases. Sim first (decentralization + downwash
-physics), then hardware transfer as a goal list, not a detailed plan —
-detail gets filled in once sim work makes clear what hardware needs.
+Program shape: two phases. Sim first (decentralization + downwash
+physics), then hardware transfer as a goal list without a detailed plan.
+Detail gets filled in once sim work makes clear what hardware needs.
 
 Simplified 2026-07-03 from an earlier 18-phase plan; that plan and its
 Skybrush/drone-show framing are preserved in [`archive/`](archive/) for
-reference. **The drone-light-show revenue work is now a separate
-project**, not part of ggSwarm — see [`vision.md`](vision.md) for why.
+reference. The drone-light-show revenue work is now a separate
+project outside ggSwarm; see [`vision.md`](vision.md) for why.
 
 ## Where to start
 
 - [Vision](vision.md)
-- [Phase 1: Sim](phases/phase1_sim.md) — decentralization + downwash, MAPPO groundwork already built
-- [Decentralization detail plan](decentralization_plan.md) — staged plan for peer-to-peer localization (Phase 1 Goal A)
-- [Phase 2: Hardware](phases/phase2_hardware.md) — goal list
-- [Backlog](backlog.md) — loose, unscheduled ideas
+- [Phase 1: Sim](phases/phase1_sim.md): decentralization + downwash, MAPPO groundwork already built
+- [Decentralization detail plan](decentralization_plan.md): staged plan for peer-to-peer localization (Phase 1 Goal A)
+- [Phase 2: Hardware](phases/phase2_hardware.md): goal list
+- [Backlog](backlog.md): loose, unscheduled ideas
 - [References](references.md)
-- [Archive](archive/) — the earlier 18-phase plan, kept for reference
+- [Archive](archive/): the earlier 18-phase plan, kept for reference
 
 ## Phases
 

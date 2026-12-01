@@ -5,7 +5,7 @@
 [![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-5.1-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/isaac-sim)
 ![Capstone](https://img.shields.io/badge/Capstone-Shipped%20Apr%202026-green)
 
-![ggSwarm — A Decentralized Drone Swarm](docs/assets/banner.jpg)
+![ggSwarm: A Decentralized Drone Swarm](docs/assets/banner.jpg)
 
 A learned, graph-attention-based multi-drone formation policy, and the
 research program taking a sim-only capstone toward a real, decentralized
@@ -17,12 +17,12 @@ swarm on hardware.
 
 A simulation-only multi-agent RL drone swarm. Tested whether a single
 GATv2 + PPO policy can replace hand-designed multi-agent coordination
-logic. **Yes, within tested scope:** 8 drones hold triangle, polygon,
+logic. Yes, within tested scope: 8 drones hold triangle, polygon,
 and letter-G formations with <0.3 m steady-state error, recover from
-mid-episode dropout within 2 s — this mechanism is named `DropoutGuard`
-in the active codebase (renamed from a misnomer; it predates and is
+mid-episode dropout within 2 s (this mechanism is named `DropoutGuard`
+in the active codebase, renamed from a misnomer; it predates and is
 unrelated to the SwarmRaft-paper-derived localization work in ggSwarm
-Live) — navigate cylinder forests, and the same policy generalizes to
+Live), navigate cylinder forests, and the same policy generalizes to
 20 agents without retraining.
 
 Frozen at tag `v1.0.0-capstone` on the `capstone` branch. All
@@ -33,7 +33,7 @@ under [`docs/capstone/`](docs/capstone/).
 
 ### ggSwarm Live
 
-> **Direction changed 2026-09-23.** A three-survey review of real swarms
+> Direction changed 2026-09-23. A three-survey review of real swarms
 > moved the plan to a deterministic plan-and-certify core first
 > ([ggChoreo](https://github.com/garykuepper/ggChoreo), private), then online
 > decentralized replanning behind a safety filter, with this repo's
@@ -45,17 +45,17 @@ under [`docs/capstone/`](docs/capstone/).
 Real-hardware research program. Takes the capstone policy out of an
 idealized, centralized simulation and makes it work decentralized,
 under real aerodynamics, and eventually on real drones. Two phases:
-**Phase 1 (sim)** — proper decentralization (no anchors, no central
-coordinator) and downwash/aero physics fidelity — then **Phase 2
-(hardware)** — a goal list, not a detailed plan, for getting the policy
+Phase 1 (sim) covers proper decentralization (no anchors, no central
+coordinator) and downwash/aero physics fidelity. Phase 2
+(hardware) is a goal list, without a detailed plan, for getting the policy
 flying on real drones. See
 [`docs/ggswarm_live/vision.md`](docs/ggswarm_live/vision.md).
 
 Phase 1's decentralization work runs on the `ggswarm-marl-v0` task
-(shared-scene MAPPO, `GgswarmMarlEnv`) rather than the capstone's
-single-agent `ggswarm-v0`. The peer-to-peer localization slice — drones
+(shared-scene MAPPO, `GgswarmMarlEnv`) instead of the capstone's
+single-agent `ggswarm-v0`. The peer-to-peer localization slice (drones
 estimating their own position from simulated UWB ranging and onboard
-odometry instead of reading it from the simulator — is implemented in
+odometry instead of reading it from the simulator) is implemented in
 shadow mode (obs still ground truth, estimator runs and logs) with
 Isaac-side validation pending; see
 [`docs/ggswarm_live/decentralization_plan.md`](docs/ggswarm_live/decentralization_plan.md)
@@ -87,14 +87,14 @@ Top-level docs splitter: [`docs/README.md`](docs/README.md).
 
 - [Program overview](docs/ggswarm_live/README.md)
 - [Vision](docs/ggswarm_live/vision.md)
-- [Decentralization detail plan](docs/ggswarm_live/decentralization_plan.md) — peer-to-peer localization design and staged rollout
+- [Decentralization detail plan](docs/ggswarm_live/decentralization_plan.md): peer-to-peer localization design and staged rollout
 - Phases:
   [0 capstone baseline](docs/ggswarm_live/phases/phase0_capstone_baseline.md) ·
   [1 sim: decentralization + downwash](docs/ggswarm_live/phases/phase1_sim.md) ·
   [2 hardware transfer](docs/ggswarm_live/phases/phase2_hardware.md)
-- [Backlog](docs/ggswarm_live/backlog.md) — loose, unscheduled ideas
+- [Backlog](docs/ggswarm_live/backlog.md): loose, unscheduled ideas
 - [References](docs/ggswarm_live/references.md)
-- [Archive](docs/ggswarm_live/archive/) — earlier 18-phase plan, kept for reference
+- [Archive](docs/ggswarm_live/archive/): earlier 18-phase plan, kept for reference
 - Status: [changelog](docs/ggswarm_live/status/changelog.md) ·
   [log](docs/ggswarm_live/status/log.md)
 
@@ -113,7 +113,7 @@ Top-level docs splitter: [`docs/README.md`](docs/README.md).
   [4](docs/capstone/phases/phase4_stress_testing.md) ·
   [5](docs/capstone/phases/phase5_showcase_prep.md) ·
   [6](docs/capstone/phases/phase6_delivery.md)
-- [Concepts](docs/capstone/concepts.md) — ML / RL / GNN glossary
+- [Concepts](docs/capstone/concepts.md): ML / RL / GNN glossary
 - Status: [weekly updates](docs/capstone/status/weekly_updates.md) ·
   [changelog](docs/capstone/status/changelog.md) ·
   [run history](docs/capstone/status/run_history.md)
@@ -161,9 +161,8 @@ ArduPilot show drone) is gated in the ggSkyGrid plan.
 ## Training and Playback (capstone-era sim)
 
 The capstone training and playback workflow still runs from this branch
-against `ggswarm-v0`. The capstone tree is frozen but the code path is
-not — Phase 1 of ggSwarm Live (shared-scene multi-drone training) builds
-on it directly.
+against `ggswarm-v0`. The capstone tree is frozen, but its code path still runs, and Phase 1 of ggSwarm Live
+(shared-scene multi-drone training) builds on it directly.
 
 ```powershell
 # Train (local, headless)
@@ -194,8 +193,8 @@ post-training analysis), see
 
 The `ggswarm.ranging` and `ggswarm.localization` modules (simulated UWB
 peer ranging and the decentralized position estimator) are pure torch
-with no Isaac dependency, so their tests run without Isaac Sim installed
-— useful for fast iteration on any machine, including CI:
+with no Isaac dependency, so their tests run without Isaac Sim installed.
+That allows fast iteration on any machine, including CI:
 
 ```bash
 python -m venv .venv-tests
