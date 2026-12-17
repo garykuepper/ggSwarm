@@ -1,72 +1,62 @@
-# AGENTS.md — ggSwarm Project Rules
+# AGENTS.md — ggSwarm
 
-Canonical agent instructions; `CLAUDE.md` is a symlink to this file.
-All rules below are MANDATORY unless marked SHOULD.
+Canonical agent instructions; `CLAUDE.md` is a symlink to this file. Rules
+marked MANDATORY always apply; rules marked SHOULD apply unless you state a
+reason.
 
-**Reference library:** Regulations, papers, standards and textbooks live in gg-library, not in this repo. Find them with the `gg-library` skill or `research library`, cite by `library_id` and exact source, and disclose gaps; use `research` for new online research. Keep no source files here, only annotations. Archived regulatory copies are not proof of current rules.
-
----
+**Reference library:** Regulations, papers, standards and textbooks live in
+gg-library. Find them with the `gg-library` skill or `research library`, cite
+by `library_id` and exact source, and disclose gaps; use `research` for new
+online research. Keep annotations here and source files in the library.
+Archived regulatory copies are not proof of current rules.
 
 ## Project state
 
 The repo hosts two programs:
 
-- **ggSwarm Capstone (v1)** — shipped 2026-04-24, frozen. Docs at
-  `docs/capstone/`. Snapshot tag `v1.0.0-capstone`, branch `capstone`.
-  The "Capstone-era rules" section below applied during that program and
-  is preserved as historical context.
-- **ggSwarm Live** — status and priorities: `~/sky-stack/ggSkyGrid/PLAN.md`.
-  Its direction changed on 2026-09-23: a deterministic
-  plan-and-certify core (`~/sky-stack/ggChoreo`) comes first, then online
-  decentralized replanning behind a safety filter. The GATv2+PPO policy
-  stays as a benchmarked challenger behind that filter. Hardware is
-  Crazyflie indoors, then the ArduPilot show drone outdoors (not PX4).
-  Docs at `docs/ggswarm_live/` predate the pivot. Cross-project priorities
-  live in `~/sky-stack/ggSkyGrid/PLAN.md`: link to it, don't copy from it.
+- **ggSwarm Capstone (v1):** shipped 2026-04-24 and frozen. Docs in
+  `docs/capstone/`, tag `v1.0.0-capstone`, branch `capstone`. Edit
+  `docs/capstone/**` only to fix dangling links during reorgs.
+- **ggSwarm Live:** status and priorities live in
+  `~/sky-stack/ggSkyGrid/PLAN.md`; link to it. Since 2026-09-23 a
+  deterministic plan-and-certify core (`~/sky-stack/ggChoreo`) comes first, then
+  online decentralized replanning behind a safety filter. The GATv2+PPO policy
+  stays as a benchmarked challenger behind that filter. Hardware is Crazyflie
+  indoors, then the ArduPilot show drone outdoors (not PX4). Docs in
+  `docs/ggswarm_live/` predate that pivot.
 
-Rules in this file currently target the Capstone-era workflow and need to
-be re-evaluated as ggSwarm Live work begins. Until that re-evaluation,
-the workflow rules below remain in effect for any sim-only / capstone-tree
-work, and a ggSwarm Live rules section will be added here as Phase 1
-starts.
+The rules below come from the capstone-era workflow. They govern sim-only and
+capstone-tree work now, and a ggSwarm Live rules section will join them when
+Phase 1 (Sim) starts.
 
----
+## Environment
 
-## Capstone-era rules
+- Write Unix shell syntax in Bash tool calls. In Windows PowerShell, chain with
+  `;` or separate calls, use `Select-Object -First N` for `head`, and use the
+  Grep tool instead of `rg`.
+- On Windows, move files with `gcloud storage cp`; `gcloud storage rsync`
+  corrupts paths.
+- In `gcloud compute ssh --command="..."`, escape `$` as `\$` or wrap the
+  command in single quotes.
 
-The sections below contain the capstone-era workflow rules described above.
+## Architecture
 
-## Shell / Environment
+Isaac Lab with SKRL PPO, single-agent (not MAPPO). A `DirectRLEnv` runs one
+Crazyflie per env and every env shares one policy: centralized training (shared
+PPO), decentralized execution (each drone runs the same policy independently).
+Task ID `ggswarm-v0`; env, config and agent files live in
+`source/ggswarm/ggswarm/tasks/direct/ggswarm/`, with the PPO config at
+`agents/skrl_ppo_cfg.yaml` (quadcopter-proven hyperparameters).
 
-- Use Unix shell syntax in Bash tool calls (forward slashes, `/dev/null`). On Windows hosts, observe the PowerShell rules below for commands run in PowerShell.
-- No `&&` chaining in PowerShell — use `;` or separate tool calls.
-- No `head` in PowerShell — use `Select-Object -First N`.
-- On Windows PowerShell, use the Grep tool instead of `rg` as a shell command.
-- On Windows, `gcloud storage rsync` corrupts paths — use `gcloud storage cp`.
-- Escape `$` as `\$` in `gcloud compute ssh --command="..."`, or wrap in single quotes.
+## GCE training
 
----
+GCE is for training only. Play, video, trajectories and TensorBoard run
+locally.
 
-## Project Architecture
-
-- **Framework:** Isaac Lab + SKRL PPO (single-agent, not MAPPO)
-- **Env:** `DirectRLEnv` with 1 Crazyflie per env, shared policy across all envs
-- **CTDE:** Centralized Training (shared PPO), Decentralized Execution (each drone runs same policy independently)
-- **Config class:** `GgswarmEnvCfg` in `source/ggswarm/ggswarm/tasks/direct/ggswarm/ggswarm_env_cfg.py`
-- **Env class:** `GgswarmEnv` in `source/ggswarm/ggswarm/tasks/direct/ggswarm/ggswarm_env.py`
-- **Task ID:** `ggswarm-v0`
-- **PPO config:** `agents/skrl_ppo_cfg.yaml` (quadcopter-proven hyperparams)
-- **Viz utilities:** `source/ggswarm/ggswarm/viz/` (trajectory_plots.py, nvenc_recorder.py)
-
----
-
-## GCE Training Operations
-
-- Instance: `isaacsim`, zone: `us-central1-a`, project: `gg-swarm`
-- Repo path on VM: `~/ggSwarm`
-- Python on VM: `~/ggSwarm/env_isaaclab/bin/python`
-- GCS bucket: `gs://gg-swarm-training-logs` (only valid bucket)
-- **Launch pattern:**
+- Instance `isaacsim`, zone `us-central1-a`, project `gg-swarm`. Repo on the
+  VM: `~/ggSwarm`; Python: `~/ggSwarm/env_isaaclab/bin/python`.
+- The only valid bucket is `gs://gg-swarm-training-logs`.
+- Launch:
 
   ```text
   gcloud compute ssh isaacsim --zone=us-central1-a --project=gg-swarm \
@@ -77,8 +67,11 @@ The sections below contain the capstone-era workflow rules described above.
     > ~/train_ggswarm_<label>.log 2>&1 &'
   ```
 
-- **Log naming:** Use serialized run labels: `train_ggswarm_p2a-1.log`, `train_ggswarm_p2a-2.log`, etc. The label must match `--log_subdir` phase and increment per run.
-- After training, manually push logs to GCS:
+- Name logs with serialized run labels (`train_ggswarm_p2a-1.log`,
+  `train_ggswarm_p2a-2.log`). The label's phase matches `--log_subdir` and its
+  number increments per run. Follow a run with
+  `tail -f /home/gkuep/train_ggswarm_<label>_*.log` over the same ssh.
+- After training, push logs to GCS by hand:
 
   ```text
   gcloud compute ssh isaacsim ... --command='gcloud storage cp -r \
@@ -86,121 +79,67 @@ The sections below contain the capstone-era workflow rules described above.
     gs://gg-swarm-training-logs/logs/skrl/ggswarm/<subdir>/'
   ```
 
-- **GCE is for training only.** Play, video, trajectories, tensorboard must run locally.
-- **Follow the log:**
+## Local runs and video (MANDATORY)
 
-  ```text
-  gcloud compute ssh isaacsim --zone=us-central1-a --project=gg-swarm \
-    --command="tail -f /home/gkuep/train_ggswarm_<label>_*.log"
-  ```
+Scripts live in `scripts/skrl/` (`train.py`, `play.py`). On Windows run
+`env_isaaclab/Scripts/python.exe`; on Linux use the local Isaac Lab venv
+python.
 
----
+- `play.py --task ggswarm-v0 --checkpoint <path>` plays locally with the GUI;
+  add `--video --video_prefix <run_label>` to record, or
+  `--trajectories --play_length 500` for plots.
+- Always pass `--video_prefix <run_label>` when recording. Videos use NVENC
+  H.264 through `ggswarm.viz.nvenc_recorder` at 1920×1080 (set in
+  `GgswarmEnvCfg.viewer`).
+- Record the run label in `docs/ggswarm_live/status/changelog.md`.
 
-## Training Commands
+## Smoke test before GCE (MANDATORY)
 
-```text
-# Train (Windows host; on Linux use the local Isaac Lab venv python)
-env_isaaclab/Scripts/python.exe scripts/skrl/train.py --headless \
-  --task ggswarm-v0 --num_envs 512 --max_iterations 500 --log_subdir p2a
-
-# Play (local, with GUI)
-python scripts/skrl/play.py --task ggswarm-v0 \
-  --checkpoint <path/to/best_agent.pt>
-
-# Play + record video (NVENC H.264)
-python scripts/skrl/play.py --task ggswarm-v0 \
-  --checkpoint <path> --video --video_prefix p2a-1
-
-# Play + trajectory plots
-python scripts/skrl/play.py --task ggswarm-v0 \
-  --checkpoint <path> --trajectories --play_length 500
-
-# TensorBoard
-tensorboard --logdir logs/skrl/ggswarm
-```
-
----
-
-## Video Recording (MANDATORY)
-
-- Always pass `--video_prefix <run_label>` when recording video.
-- Record the run label in `docs/ggswarm_live/status/changelog.md` for traceability; the capstone archive is frozen.
-- Videos use NVENC H.264 hardware encoding via `ggswarm.viz.nvenc_recorder`.
-- Default resolution: 1920×1080 (set in `GgswarmEnvCfg.viewer`).
-
----
-
-## Reward + Hyperparameter Hygiene (MANDATORY)
-
-- Every reward term must have a scale in `GgswarmEnvCfg` and (if applicable) a sigma/threshold parameter.
-- Planned-but-disabled reward terms must be `0.0` in cfg (not commented out).
-- Log Live reward changes with rationale in `docs/ggswarm_live/status/changelog.md`; the capstone archive is frozen.
-- No magic numbers in env core — all tunable constants must be cfg parameters.
-
-## Tensor Shape Contracts (MANDATORY)
-
-- Any function manipulating drone tensors must add a shape comment on first access: `# shape: [num_envs, dim]`
-- Required for: `pos_w`, `quat_w`, `lin_vel_b`, `ang_vel_b`, `actions`, `rewards`, and intermediate tensors.
-
-## Per-Step Allocation Ban (MANDATORY)
-
-- No `torch.zeros`, `torch.ones`, `torch.empty`, `torch.full`, or `tensor.clone()` inside: `_pre_physics_step`, `_apply_action`, `_get_observations`, `_get_rewards`, `_get_dones`.
-- All scratch buffers must be pre-allocated in `__init__` and reused.
-
-## Logging Policy (MANDATORY)
-
-- No `print()` inside per-step environment code — use `logger.*`.
-- One-time init → `logger.info`; per-episode diagnostics → `logger.debug`; unexpected recoverable → `logger.warning`.
-- `print()` allowed in `scripts/` and demos for CLI output.
-
----
-
-## Documentation + Status (SHOULD)
-
-| Document | Update trigger |
-| :--- | :--- |
-| `docs/ggswarm_live/status/changelog.md` | Every reward change, phase transition, or major bug fix (Live program) |
-| `docs/ggswarm_live/status/log.md` | Rolling notes (no fixed cadence) |
-| `docs/ggswarm_live/phases/` | Phase start/completion |
-| `docs/capstone/**` | **Frozen.** Do not edit except to fix dangling links during reorgs. |
-
-## Markdown Hygiene (MANDATORY)
-
-- GFM tables: header → separator (`| :--- |`) → body.
-- Every fenced code block must be surrounded by blank lines on both sides.
-
-## Spelling / Terminology (SHOULD)
-
-- Maintain spelling exceptions in `cspell.json`.
-
----
-
-## Post-Training Review (MANDATORY)
-
-After every training run, before any reward change or relaunch:
-
-1. Check TB scalars (reward, episode length, policy std).
-2. Run play with `--trajectories` to verify behavior visually.
-3. Log results in `docs/ggswarm_live/status/changelog.md`.
-
-## Smoke Test Before GCE (MANDATORY)
-
-Run a short local test before any GCE launch:
-
-Windows host example; on Linux use the local Isaac Lab venv python.
+Run a short local test before any GCE launch, and confirm there are no errors,
+training progresses and the correct task loads:
 
 ```text
 env_isaaclab/Scripts/python.exe scripts/skrl/train.py --headless \
   --task ggswarm-v0 --num_envs 64 --max_iterations 5
 ```
 
-Confirm: no errors, training progresses, correct task loads.
+## Post-training review (MANDATORY)
 
-## Type Annotation Completeness (SHOULD)
+After every training run, before any reward change or relaunch:
 
-- All new public functions and dataclass fields must carry full type annotations.
-- All new public classes and functions must have at minimum a one-line docstring.
+1. Check TensorBoard scalars (reward, episode length, policy std).
+2. Run play with `--trajectories` and verify the behavior visually.
+3. Log the results in `docs/ggswarm_live/status/changelog.md`.
 
-## Cyclomatic Complexity Cap (SHOULD)
+## Code rules (MANDATORY)
 
-- New functions must stay at or below cyclomatic complexity **15**.
+- **Rewards:** every reward term has a scale in `GgswarmEnvCfg`, plus a
+  sigma or threshold parameter where applicable. Planned but disabled terms
+  sit at `0.0` in the cfg. Log each Live reward change with its rationale in
+  `docs/ggswarm_live/status/changelog.md`.
+- **Constants:** every tunable constant in env core is a cfg parameter.
+- **Tensor shapes:** the first access of any drone tensor (`pos_w`, `quat_w`,
+  `lin_vel_b`, `ang_vel_b`, `actions`, `rewards`, intermediates) carries a
+  comment such as `# shape: [num_envs, dim]`.
+- **Per-step allocation:** `_pre_physics_step`, `_apply_action`,
+  `_get_observations`, `_get_rewards` and `_get_dones` allocate nothing
+  (`torch.zeros`, `ones`, `empty`, `full` and `tensor.clone()` stay out).
+  Pre-allocate scratch buffers in `__init__` and reuse them.
+- **Logging:** per-step env code uses `logger.*`: `info` for one-time init,
+  `debug` for per-episode diagnostics, `warning` for unexpected recoverable
+  cases. `print()` belongs in `scripts/` and demos.
+
+## Docs and style (SHOULD)
+
+| Document | Update trigger |
+| :--- | :--- |
+| `docs/ggswarm_live/status/changelog.md` | Every reward change, phase transition or major bug fix (Live program) |
+| `docs/ggswarm_live/status/log.md` | Rolling notes, no fixed cadence |
+| `docs/ggswarm_live/phases/` | Phase start or completion |
+
+- New public functions and dataclass fields carry full type annotations, and
+  new public classes and functions carry at least a one-line docstring.
+- New functions stay at or below cyclomatic complexity 15 (the ruff cap in
+  `pyproject.toml` is 30).
+- Markdown lint comes from `.markdownlint-cli2.jsonc` and spelling exceptions
+  live in `cspell.json`.
