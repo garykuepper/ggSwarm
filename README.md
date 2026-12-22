@@ -7,6 +7,8 @@
 
 ![ggSwarm — A Decentralized Drone Swarm](docs/assets/banner.jpg)
 
+*This is my finished college capstone (April 2026). The work continues in SkyFlies, which is private for now.*
+
 ## The Question
 
 **Can a learned GNN policy replace hand-designed multi-agent coordination
