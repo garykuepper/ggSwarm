@@ -202,7 +202,7 @@ When implemented within a unified, decentralized architecture—such as the Grap
 
 #### **Works Cited**
 
-1. Kuepper, G. (2026). *ggSwarm capstone proposal: Graph neural swarm control* [Unpublished capstone proposal]. Boeing / California State University.
+1. Kuepper, G. (2026). *ggSwarm capstone proposal: Graph neural swarm control* [Unpublished capstone proposal]. California State University.
 
 2. Filho, J. C. S., Rego, B. S., & Raffo, G. V. (2021). Persistent object search and surveillance control with safety certificates for drone networks based on control barrier functions. *Frontiers in Robotics and AI*, *8*, Article 740460. https://doi.org/10.3389/frobt.2021.740460
 
